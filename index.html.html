@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qiblat Harian Muslim - Dakwah Manhaj Salaf & Ibadah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Amiri Quran & Scheherazade New -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        quran: ['"Amiri Quran"', '"Scheherazade New"', '"Amiri"', 'serif'],
+                        arabic: ['"Scheherazade New"', '"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7f5;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Tipografi Arab lega agar harokat tidak bertumpuk */
+        .arabic-quran {
+            font-family: 'Amiri Quran', 'Scheherazade New', 'Amiri', serif;
+            line-height: 2.35;
+            direction: rtl;
+            word-spacing: 2px;
+        }
+        .arabic-hadis {
+            font-family: 'Scheherazade New', 'Amiri', serif;
+            line-height: 2.25;
+            direction: rtl;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bg-islamic {
+            background-color: #065f46;
+            background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col pb-24 md:pb-10">
+
+    <!-- Header / Navigasi Desktop -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-mosque text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-emerald-900 text-base leading-tight">Qiblat Harian</h1>
+                    <p class="text-[11px] text-emerald-600 font-medium tracking-wide uppercase">Muslim • Manhaj Salaf</p>
+                </div>
+            </div>
+
+            <!-- Menu Desktop (5 Tab) -->
+            <nav class="hidden md:flex items-center gap-1">
+                <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="switchTab('quran')" data-tab="quran" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book-quran"></i> Al-Qur'an
+                </button>
+                <button onclick="switchTab('hadis')" data-tab="hadis" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i> Hadis
+                </button>
+                <button onclick="switchTab('artikel')" data-tab="artikel" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-newspaper"></i> Artikel
+                </button>
+                <button onclick="switchTab('konsultasi')" data-tab="konsultasi" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-comments"></i> Konsultasi
+                </button>
+            </nav>
+
+            <!-- Status Koneksi Global -->
+            <div class="flex items-center gap-2">
+                <span id="global-status-pill" class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Mode Lokal
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-900 text-white text-sm px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-message">Pesan</span>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-5 md:py-7">
+
+        <!-- ========================================= -->
+        <!-- TAB 1: BERANDA & JADWAL SHOLAT            -->
+        <!-- ========================================= -->
+        <section id="tab-beranda" class="tab-content fade-in space-y-5">
+            <div class="bg-islamic rounded-2xl p-5 md:p-7 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                    <div>
+                        <p class="arabic-hadis text-xl md:text-2xl text-amber-300 text-right md:text-left mb-1" dir="rtl" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ</p>
+                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">Selamat Beribadah</h2>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs md:text-sm text-emerald-100">
+                            <span id="date-masehi"><i class="fa-regular fa-calendar mr-1.5 text-amber-300"></i>Memuat tanggal...</span>
+                            <span id="date-hijri"><i class="fa-solid fa-moon mr-1.5 text-amber-300"></i>Memuat Hijriah...</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl p-4 min-w-[210px] text-center">
+                        <p class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">Sholat Berikutnya</p>
+                        <p id="next-prayer-name" class="text-xl font-bold text-amber-300 mt-0.5">Dzuhur</p>
+                        <p id="next-prayer-countdown" class="text-2xl font-mono font-bold tracking-wider mt-1">00:00:00</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Kota & Jadwal Sholat -->
+                <div class="mt-6 pt-5 border-t border-white/15 relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-amber-300"></i>
+                            <select id="city-select" onchange="changeCity(this.value)" class="bg-emerald-900/75 text-white text-sm font-medium rounded-lg px-3 py-1.5 border border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+                                <option value="Jakarta">DKI Jakarta</option>
+                                <option value="Bandung">Bandung</option>
+                                <option value="Surabaya">Surabaya</option>
+                                <option value="Yogyakarta">Yogyakarta</option>
+                                <option value="Semarang">Semarang</option>
+                                <option value="Medan">Medan</option>
+                                <option value="Makassar">Makassar</option>
+                                <option value="Palembang">Palembang</option>
+                                <option value="Balikpapan">Balikpapan</option>
+                                <option value="Denpasar">Denpasar</option>
+                            </select>
+                        </div>
+                        <span id="prayer-source-badge" class="text-[11px] bg-emerald-900/60 text-emerald-200 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-wifi mr-1"></i> Jadwal Live
+                        </span>
+                    </div>
+                    <div id="prayer-times-grid" class="grid grid-cols-5 gap-2 md:gap-3"></div>
+                </div>
+            </div>
+
+            <!-- Banner Terakhir Dibaca -->
+            <div id="last-read-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-amber-100/70 transition" onclick="openLastRead()">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-200/80 text-amber-800 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-700">Terakhir Dibaca</p>
+                        <p id="last-read-text" class="text-sm font-bold text-slate-800">Surat Al-Fatihah</p>
+                    </div>
+                </div>
+                <span class="text-xs font-semibold text-amber-800 bg-white px-3 py-1.5 rounded-lg border border-amber-200">Lanjutkan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Grid Kompas Kiblat & Ayat Pilihan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col items-center text-center">
+                    <div class="w-full flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-emerald-900 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-amber-500"></i> Arah Kiblat
+                        </h3>
+                        <span id="qibla-degree-badge" class="text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200">295° Barat Laut</span>
+                    </div>
+                    <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm">
+                            <circle cx="100" cy="100" r="92" fill="#f8fafc" stroke="#065f46" stroke-width="4" />
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#d1fae5" stroke-width="1.5" stroke-dasharray="4 4" />
+                            <text x="100" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">U</text>
+                            <text x="100" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">S</text>
+                            <text x="178" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">T</text>
+                            <text x="22" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">B</text>
+                            <g id="qibla-needle" transform="rotate(295 100 100)" style="transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                                <polygon points="100,26 92,100 108,100" fill="#d97706" />
+                                <polygon points="100,174 94,100 106,100" fill="#cbd5e1" />
+                                <rect x="93" y="34" width="14" height="14" rx="2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+                            </g>
+                            <circle cx="100" cy="100" r="7" fill="#065f46" stroke="#fff" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Arahkan bagian atas perangkat menghadap <strong>Utara</strong>, lalu ikuti penanda <strong>Ka'bah (emas)</strong>.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-emerald-900 flex items-center gap-2">
+                                <i class="fa-solid fa-star-and-crescent text-amber-500"></i> Ayat Pilihan Hari Ini
+                            </h3>
+                            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">QS. Al-Insyirah: 5-6</span>
+                        </div>
+                        <p class="arabic-quran text-2xl md:text-[26px] text-emerald-950 my-4 text-right" dir="rtl" lang="ar">
+                            فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا
+                        </p>
+                        <p class="text-sm text-slate-600 italic leading-relaxed">
+                            "Maka sesungguhnya beserta kesulitan ada kemudahan, sesungguhnya beserta kesulitan itu ada kemudahan."
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">Rujukan: Al-Qur'an Standar Kemenag RI</span>
+                        <button onclick="copyText('QS. Al-Insyirah: 5-6 - Maka sesungguhnya beserta kesulitan ada kemudahan.')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 2: AL-QUR'AN DIGITAL                  -->
+        <!-- ========================================= -->
+        <section id="tab-quran" class="tab-content hidden fade-in space-y-5">
+            <div id="quran-list-view">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-900">Al-Qur'an Digital</h2>
+                        <p class="text-xs text-slate-500">Teks Arab berharokat lengkap, transliterasi, terjemahan Kemenag RI & murottal</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="quran-search" oninput="filterSurahList(this.value)" placeholder="Cari nama surat..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+                <div id="surah-loading" class="text-center py-10 text-emerald-700 hidden">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                    <p class="text-sm">Memuat daftar 114 surat...</p>
+                </div>
+                <div id="surah-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <p class="text-[11px] text-center text-slate-400 mt-5">
+                    <i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i>Sumber data: EQuran.id API (dilengkapi mode offline surat pilihan).
+                </p>
+            </div>
+
+            <div id="quran-detail-view" class="hidden space-y-4">
+                <div class="bg-islamic rounded-2xl p-5 text-white shadow-md">
+                    <button onclick="closeSurahDetail()" class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg mb-3 inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Surat
+                    </button>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 id="detail-surah-title" class="text-2xl font-bold">Al-Fatihah</h2>
+                            <p id="detail-surah-meta" class="text-xs text-emerald-100 mt-0.5">Pembukaan • 7 Ayat • Mekah</p>
+                        </div>
+                        <p id="detail-surah-arabic" class="arabic-quran text-3xl text-amber-300" dir="rtl" lang="ar">الفاتحة</p>
+                    </div>
+                    <div id="surah-audio-container" class="mt-4 bg-white/10 backdrop-blur-sm rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
+                        <span class="text-xs font-medium text-emerald-100 whitespace-nowrap"><i class="fa-solid fa-headphones mr-1 text-amber-300"></i> Murottal Full:</span>
+                        <audio id="surah-audio-player" controls class="w-full h-9 rounded-lg"></audio>
+                    </div>
+                </div>
+                <div id="ayat-loading" class="text-center py-10 text-emerald-700 hidden">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                    <p class="text-sm">Memuat ayat suci Al-Qur'an...</p>
+                </div>
+                <div id="ayat-container" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 3: HADIS SHAHIH PILIHAN               -->
+        <!-- ========================================= -->
+        <section id="tab-hadis" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-emerald-900">Kumpulan Hadis Shahih</h2>
+                    <p class="text-xs text-slate-500">Hadis pilihan lengkap dengan harokat, terjemahan, dan rujukan riwayat</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="hadis-search" oninput="renderHadis()" placeholder="Cari kata kunci hadis..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="hadis-categories">
+                <button onclick="setHadisCategory('Semua')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm">Semua</button>
+                <button onclick="setHadisCategory('Akhlak')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Akhlak</button>
+                <button onclick="setHadisCategory('Ibadah')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Ibadah</button>
+                <button onclick="setHadisCategory('Sedekah')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Sedekah</button>
+                <button onclick="setHadisCategory('Ilmu')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Ilmu</button>
+                <button onclick="setHadisCategory('Keluarga')" class="hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Keluarga</button>
+            </div>
+            <div id="hadis-list" class="grid grid-cols-1 gap-4"></div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 4: ARTIKEL DAKWAH (MANHAJ SALAF)      -->
+        <!-- ========================================= -->
+        <section id="tab-artikel" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xl font-bold text-emerald-900">Artikel Dakwah</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-800 text-amber-300 px-2.5 py-0.5 rounded-full">Manhaj Salaf</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">Kajian Ahlus Sunnah wal Jama'ah berdasarkan Al-Qur'an & As-Sunnah sesuai pemahaman Salafush Shalih</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="artikel-search" oninput="renderArtikel()" placeholder="Cari artikel dakwah..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="artikel-categories">
+                <button onclick="setArtikelCategory('Semua')" class="art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm">Semua</button>
+                <button onclick="setArtikelCategory('Tauhid & Aqidah')" class="art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Tauhid & Aqidah</button>
+                <button onclick="setArtikelCategory('Sunnah & Manhaj')" class="art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Sunnah & Manhaj</button>
+                <button onclick="setArtikelCategory('Fiqih & Ibadah')" class="art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Fiqih & Ibadah</button>
+                <button onclick="setArtikelCategory('Akhlak & Tazkiyah')" class="art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50">Akhlak & Tazkiyah</button>
+            </div>
+            <div id="artikel-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 5: KONSULTASI INTERAKTIF & ADMIN      -->
+        <!-- ========================================= -->
+        <section id="tab-konsultasi" class="tab-content hidden fade-in space-y-5">
+            <!-- Header Konsultasi -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 md:p-5 rounded-2xl border border-emerald-100 shadow-sm">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-xl font-bold text-emerald-900">Konsultasi Islam</h2>
+                        <span id="consult-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Status: Mode Lokal</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Terhubung langsung dengan <strong id="display-team-name" class="text-emerald-800">Tim Qiblat Harian Muslim</strong></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-toggle-admin" onclick="openAdminAuth()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                        <span>Mode Tim / Admin</span>
+                    </button>
+                    <button id="btn-exit-admin" onclick="exitAdminMode()" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Keluar Mode Tim</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= TAMPILAN JAMAAH ================= -->
+            <div id="consult-user-view" class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                <!-- Form Pertanyaan -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 h-fit">
+                    <h3 class="font-bold text-emerald-900 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-amber-500"></i> Ajukan Pertanyaan
+                    </h3>
+                    <p class="text-[11px] text-slate-500 mb-4">Tanya langsung seputar aqidah, fiqih ibadah, muamalah, atau keluarga.</p>
+                    <form id="consult-form" class="space-y-3" onsubmit="submitQuestionToApp(event)">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama / Inisial (Opsional)</label>
+                            <input type="text" id="q-name" placeholder="Kosongkan jika anonim" class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+                            <select id="q-category" class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white">
+                                <option value="Aqidah">Aqidah</option>
+                                <option value="Fiqih">Fiqih</option>
+                                <option value="Muamalah">Muamalah</option>
+                                <option value="Keluarga">Keluarga</option>
+                                <option value="Umum">Umum</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Pertanyaan</label>
+                            <textarea id="q-text" rows="4" required placeholder="Tuliskan pertanyaan Anda dengan jelas dan santun..." class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                        </div>
+                        <div class="pt-1 space-y-2.5">
+                            <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim ke Aplikasi
+                            </button>
+                            <button type="button" onclick="sendToWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Kirim via WhatsApp Tim
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sub-tab Riwayat Saya & Tanya Jawab Terpublikasi -->
+                <div class="lg:col-span-3 space-y-3">
+                    <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-emerald-100 shadow-sm">
+                        <button id="subtab-mine" onclick="switchConsultUserSubtab('mine')" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-800 text-white">
+                            <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat Konsultasi Saya
+                        </button>
+                        <button id="subtab-public" onclick="switchConsultUserSubtab('public')" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-emerald-50">
+                            <i class="fa-solid fa-globe mr-1"></i> Tanya Jawab Terpublikasi
+                        </button>
+                    </div>
+                    <div id="user-questions-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL ADMIN / TIM (3 TAB) ================= -->
+            <div id="consult-admin-view" class="hidden space-y-4">
+                <!-- Navigasi 3 Tab Admin -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar bg-white p-2 rounded-2xl border border-emerald-200 shadow-sm">
+                    <button id="admin-tab-inbox" onclick="switchAdminSubtab('inbox')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-emerald-800 text-white">
+                        <i class="fa-solid fa-inbox mr-1.5"></i> Kotak Masuk Konsultasi
+                    </button>
+                    <button id="admin-tab-articles" onclick="switchAdminSubtab('articles')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-600 hover:bg-emerald-50">
+                        <i class="fa-solid fa-newspaper mr-1.5"></i> Kelola Artikel
+                    </button>
+                    <button id="admin-tab-settings" onclick="switchAdminSubtab('settings')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-600 hover:bg-emerald-50">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Pengaturan & Firebase
+                    </button>
+                </div>
+
+                <!-- Subtab A: Kotak Masuk Konsultasi -->
+                <div id="admin-panel-inbox" class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-emerald-900 text-sm uppercase tracking-wide">Daftar Pertanyaan Masuk</h3>
+                        <span id="admin-q-count" class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">0 Pertanyaan</span>
+                    </div>
+                    <div id="admin-questions-list" class="space-y-4"></div>
+                </div>
+
+                <!-- Subtab B: Kelola Artikel Manhaj Salaf -->
+                <div id="admin-panel-articles" class="hidden space-y-4">
+                    <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-emerald-700"></i> Tambah Artikel Manhaj Salaf
+                        </h3>
+                        <form onsubmit="addSalafArticle(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <input type="text" id="art-judul" required placeholder="Judul Artikel" class="px-3.5 py-2 text-sm border border-emerald-200 rounded-xl">
+                            <select id="art-kategori" class="px-3.5 py-2 text-sm border border-emerald-200 rounded-xl bg-white">
+                                <option value="Tauhid & Aqidah">Tauhid & Aqidah</option>
+                                <option value="Sunnah & Manhaj">Sunnah & Manhaj</option>
+                                <option value="Fiqih & Ibadah">Fiqih & Ibadah</option>
+                                <option value="Akhlak & Tazkiyah">Akhlak & Tazkiyah</option>
+                            </select>
+                            <input type="text" id="art-ringkasan" required placeholder="Ringkasan singkat artikel" class="md:col-span-2 px-3.5 py-2 text-sm border border-emerald-200 rounded-xl">
+                            <input type="text" id="art-dalil-arab" dir="rtl" lang="ar" placeholder="Dalil Arab berharokat (opsional)" class="arabic-hadis px-3.5 py-2 text-base border border-emerald-200 rounded-xl">
+                            <input type="text" id="art-dalil-sumber" placeholder="Rujukan Dalil (cth: HR. Muslim no. 1718)" class="px-3.5 py-2 text-sm border border-emerald-200 rounded-xl">
+                            <textarea id="art-isi" rows="4" required placeholder="Isi lengkap artikel..." class="md:col-span-2 px-3.5 py-2 text-sm border border-emerald-200 rounded-xl"></textarea>
+                            <button type="submit" class="md:col-span-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 rounded-xl transition">
+                                <i class="fa-solid fa-paper-plane mr-1"></i> Publikasikan Artikel
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <h3 class="font-bold text-emerald-950 text-sm">Artikel Tambahan yang Tersimpan</h3>
+                        <div id="admin-articles-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Subtab C: Pengaturan Tim & Firebase Config -->
+                <div id="admin-panel-settings" class="hidden space-y-4">
+                    <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-amber-600"></i> Pengaturan Tim & WhatsApp
+                        </h3>
+                        <form onsubmit="saveAdminSettings(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tim / Ustaz</label>
+                                <input type="text" id="admin-team-name" required class="w-full px-3 py-2 text-sm border border-emerald-200 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp (628...)</label>
+                                <input type="text" id="admin-wa-number" required placeholder="6281234567890" class="w-full px-3 py-2 text-sm border border-emerald-200 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Lokal</label>
+                                <input type="text" id="admin-pin-input" required minlength="4" class="w-full px-3 py-2 text-sm border border-emerald-200 rounded-xl">
+                            </div>
+                            <button type="submit" class="md:col-span-3 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 rounded-xl transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Pengaturan Tim & WA
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-emerald-950 flex items-center gap-2">
+                                <i class="fa-solid fa-fire text-amber-600"></i> Konfigurasi Firebase
+                            </h3>
+                            <span id="firebase-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Status: Mode Lokal</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tempel (paste) langsung seluruh kode <strong><code>const firebaseConfig = { ... };</code></strong> atau hanya bagian <strong><code>{ ... }</code></strong> dari Firebase Console ke kotak di bawah ini.
+                        </p>
+                        <textarea id="fb-config-raw" rows="8" placeholder='const firebaseConfig = {&#10;  apiKey: "AIzaSy...",&#10;  authDomain: "projek.firebaseapp.com",&#10;  projectId: "projek",&#10;  storageBucket: "projek.firebasestorage.app",&#10;  messagingSenderId: "123456789",&#10;  appId: "1:123456789:web:abc"&#10;};' class="w-full p-3 text-xs font-mono bg-white border border-amber-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="saveFirebaseConfigFromUI()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plug"></i> Simpan & Hubungkan Firebase
+                            </button>
+                            <button type="button" onclick="clearFirebaseConfig()" class="bg-white hover:bg-red-50 text-red-600 border border-red-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+                                Reset ke Mode Lokal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Baca Artikel -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeArticleModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+            <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-emerald-50/70">
+                <div>
+                    <span id="modal-art-cat" class="text-[11px] font-bold uppercase tracking-wider bg-emerald-800 text-amber-300 px-2.5 py-0.5 rounded-full">Kategori</span>
+                    <h3 id="modal-art-title" class="text-lg md:text-xl font-bold text-emerald-950 mt-2 leading-snug">Judul Artikel</h3>
+                    <p id="modal-art-meta" class="text-xs text-slate-500 mt-1">Penulis • Waktu baca</p>
+                </div>
+                <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-slate-800 flex items-center justify-center border border-slate-200 shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-art-body" class="p-5 md:p-6 overflow-y-auto text-sm md:text-[15px] text-slate-700 leading-relaxed space-y-3"></div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+                <button id="modal-copy-btn" class="text-xs font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> Salin Ringkasan
+                </button>
+                <button onclick="closeArticleModal()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-3 py-2">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login Admin / Tim -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAdminAuth()">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-500"></i> Masuk Mode Tim / Admin
+                </h3>
+                <button onclick="closeAdminAuth()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="auth-modal-desc" class="text-xs text-slate-500 leading-relaxed">
+                Mode Lokal aktif: masukkan PIN default <strong>1234</strong>.
+            </p>
+            <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+                <div id="firebase-login-fields" class="hidden space-y-2.5">
+                    <input type="email" id="admin-email-input" placeholder="Email Admin Firebase" class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <input type="password" id="admin-password-input" placeholder="Password Admin Firebase" class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div id="local-pin-fields">
+                    <input type="password" id="pin-input" inputmode="numeric" placeholder="PIN Lokal (1234)" class="w-full px-4 py-2.5 text-center text-lg tracking-widest font-mono border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 rounded-xl transition">Masuk Panel Tim</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah Mobile (5 Tab Selalu Terlihat) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-emerald-100 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] px-1 py-1.5 flex items-center justify-around">
+        <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all">
+            <i class="fa-solid fa-house text-lg mb-0.5"></i><span>Beranda</span>
+        </button>
+        <button onclick="switchTab('quran')" data-tab="quran" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all">
+            <i class="fa-solid fa-book-quran text-lg mb-0.5"></i><span>Al-Qur'an</span>
+        </button>
+        <button onclick="switchTab('hadis')" data-tab="hadis" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all">
+            <i class="fa-solid fa-scroll text-lg mb-0.5"></i><span>Hadis</span>
+        </button>
+        <button onclick="switchTab('artikel')" data-tab="artikel" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all">
+            <i class="fa-solid fa-newspaper text-lg mb-0.5"></i><span>Artikel</span>
+        </button>
+        <button onclick="switchTab('konsultasi')" data-tab="konsultasi" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all">
+            <i class="fa-solid fa-comments text-lg mb-0.5"></i><span>Konsultasi</span>
+        </button>
+    </nav>
+
+    <script>
+        // ============================================================
+        // DATA REFERENSI KOTA, AL-QUR'AN FALLBACK, HADIS & ARTIKEL
+        // ============================================================
+        const CITIES = {
+            Jakarta: { qibla: 295, fallback: { Fajr: "04:15", Dhuhr: "11:51", Asr: "15:17", Maghrib: "18:05", Isha: "19:20" } },
+            Bandung: { qibla: 295, fallback: { Fajr: "04:12", Dhuhr: "11:48", Asr: "15:14", Maghrib: "18:03", Isha: "19:18" } },
+            Surabaya: { qibla: 294, fallback: { Fajr: "03:52", Dhuhr: "11:28", Asr: "14:54", Maghrib: "17:43", Isha: "18:58" } },
+            Yogyakarta: { qibla: 294, fallback: { Fajr: "04:01", Dhuhr: "11:37", Asr: "15:03", Maghrib: "17:52", Isha: "19:07" } },
+            Semarang: { qibla: 294, fallback: { Fajr: "04:00", Dhuhr: "11:36", Asr: "15:02", Maghrib: "17:50", Isha: "19:05" } },
+            Medan: { qibla: 292, fallback: { Fajr: "05:05", Dhuhr: "12:25", Asr: "15:48", Maghrib: "18:24", Isha: "19:37" } },
+            Makassar: { qibla: 292, fallback: { Fajr: "04:28", Dhuhr: "12:01", Asr: "15:25", Maghrib: "18:13", Isha: "19:27" } },
+            Palembang: { qibla: 294, fallback: { Fajr: "04:29", Dhuhr: "12:00", Asr: "15:24", Maghrib: "18:08", Isha: "19:22" } },
+            Balikpapan: { qibla: 292, fallback: { Fajr: "04:43", Dhuhr: "12:12", Asr: "15:36", Maghrib: "18:16", Isha: "19:29" } },
+            Denpasar: { qibla: 294, fallback: { Fajr: "04:40", Dhuhr: "12:15", Asr: "15:40", Maghrib: "18:29", Isha: "19:44" } }
+        };
+
+        const FALLBACK_SURAH_LIST = [
+            { nomor: 1, nama: "الفاتحة", namaLatin: "Al-Fatihah", jumlahAyat: 7, tempatTurun: "Mekah", arti: "Pembukaan" },
+            { nomor: 112, nama: "الإخلاص", namaLatin: "Al-Ikhlas", jumlahAyat: 4, tempatTurun: "Mekah", arti: "Ikhlas" },
+            { nomor: 113, nama: "الفلق", namaLatin: "Al-Falaq", jumlahAyat: 5, tempatTurun: "Madinah", arti: "Subuh" },
+            { nomor: 114, nama: "الناس", namaLatin: "An-Nas", jumlahAyat: 6, tempatTurun: "Madinah", arti: "Manusia" }
+        ];
+
+        const FALLBACK_SURAH_DETAIL = {
+            1: [
+                { nomorAyat: 1, teksArab: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", teksLatin: "Bismillāhir-raḥmānir-raḥīm(i).", teksIndonesia: "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang." },
+                { nomorAyat: 2, teksArab: "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ", teksLatin: "Al-ḥamdu lillāhi rabbil-‘ālamīn(a).", teksIndonesia: "Segala puji bagi Allah, Tuhan semesta alam" },
+                { nomorAyat: 3, teksArab: "الرَّحْمٰنِ الرَّحِيْمِۙ", teksLatin: "Ar-raḥmānir-raḥīm(i).", teksIndonesia: "Yang Maha Pengasih lagi Maha Penyayang," },
+                { nomorAyat: 4, teksArab: "مٰلِكِ يَوْمِ الدِّيْنِۗ", teksLatin: "Māliki yaumid-dīn(i).", teksIndonesia: "Pemilik hari Pembalasan." },
+                { nomorAyat: 5, teksArab: "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ", teksLatin: "Iyyāka na‘budu wa iyyāka nasta‘īn(u).", teksIndonesia: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan." },
+                { nomorAyat: 6, teksArab: "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ", teksLatin: "Ihdinaṣ-ṣirāṭal-mustaqīm(a).", teksIndonesia: "Bimbinglah kami ke jalan yang lurus," },
+                { nomorAyat: 7, teksArab: "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ࣖ", teksLatin: "Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a).", teksIndonesia: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat." }
+            ],
+            112: [
+                { nomorAyat: 1, teksArab: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ", teksLatin: "Qul huwallāhu aḥad(un).", teksIndonesia: "Katakanlah (Nabi Muhammad), 'Dialah Allah Yang Maha Esa.'" },
+                { nomorAyat: 2, teksArab: "اَللّٰهُ الصَّمَدُۚ", teksLatin: "Allāhuṣ-ṣamad(u).", teksIndonesia: "Allah tempat meminta segala sesuatu." },
+                { nomorAyat: 3, teksArab: "لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ", teksLatin: "Lam yalid wa lam yūlad.", teksIndonesia: "Dia tidak beranak dan tidak pula diperanakkan" },
+                { nomorAyat: 4, teksArab: "وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ࣖ", teksLatin: "Wa lam yakun lahū kufuwan aḥad(un).", teksIndonesia: "serta tidak ada sesuatu pun yang setara dengan-Nya." }
+            ],
+            113: [
+                { nomorAyat: 1, teksArab: "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ", teksLatin: "Qul a‘ūżu birabbil-falaq(i).", teksIndonesia: "Katakanlah (Nabi Muhammad), 'Aku berlindung kepada Tuhan yang (menjaga) fajar (subuh)'" },
+                { nomorAyat: 2, teksArab: "مِنْ شَرِّ مَا خَلَقَۙ", teksLatin: "Min syarri mā khalaq(a).", teksIndonesia: "dari kejahatan (makhluk yang) Dia ciptakan," },
+                { nomorAyat: 3, teksArab: "وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ", teksLatin: "Wa min syarri gāsiqin iżā waqab(a).", teksIndonesia: "dari kejahatan malam apabila telah gelap gulita," },
+                { nomorAyat: 4, teksArab: "وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِۙ", teksLatin: "Wa min syarrin-naffāṡāti fil-‘uqad(i).", teksIndonesia: "dari kejahatan perempuan-perempuan (penyihir) yang meniup pada buhul-buhul (talinya)," },
+                { nomorAyat: 5, teksArab: "وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ࣖ", teksLatin: "Wa min syarri ḥāsidin iżā ḥasad(a).", teksIndonesia: "dan dari kejahatan orang yang dengki apabila dia dengki." }
+            ],
+            114: [
+                { nomorAyat: 1, teksArab: "قُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ", teksLatin: "Qul a‘ūżu birabbin-nās(i).", teksIndonesia: "Katakanlah (Nabi Muhammad), 'Aku berlindung kepada Tuhan manusia,'" },
+                { nomorAyat: 2, teksArab: "مَلِكِ النَّاسِۙ", teksLatin: "Malikin-nās(i).", teksIndonesia: "raja manusia," },
+                { nomorAyat: 3, teksArab: "اِلٰهِ النَّاسِۙ", teksLatin: "Ilāhin-nās(i).", teksIndonesia: "sembahan manusia," },
+                { nomorAyat: 4, teksArab: "مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِۖ", teksLatin: "Min syarril-waswāsil-khannās(i).", teksIndonesia: "dari kejahatan (setan) pembisik yang bersembunyi," },
+                { nomorAyat: 5, teksArab: "الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ", teksLatin: "Allażī yuwaswisu fī ṣudūrin-nās(i).", teksIndonesia: "yang membisikkan (kejahatan) ke dalam dada manusia," },
+                { nomorAyat: 6, teksArab: "مِنَ الْجِنَّةِ وَالنَّاسِ ࣖ", teksLatin: "Minal-jinnati wan-nās(i).", teksIndonesia: "dari (golongan) jin dan manusia." }
+            ]
+        };
+
+        const HADIS_DATA = [
+            { id: 1, kategori: "Akhlak", arab: "مَنْ كَانَ يُؤْمِنُ بِاللّٰهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", terjemahan: "Barangsiapa yang beriman kepada Allah dan hari akhir, hendaklah ia berkata yang baik atau diam.", perawi: "HR. Al-Bukhari no. 6018 & Muslim no. 47" },
+            { id: 2, kategori: "Ibadah", arab: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", terjemahan: "Sesungguhnya setiap amal perbuatan tergantung pada niatnya, dan sesungguhnya setiap orang akan mendapatkan apa yang ia niatkan.", perawi: "HR. Al-Bukhari no. 1 & Muslim no. 1907" },
+            { id: 3, kategori: "Sedekah", arab: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", terjemahan: "Sedekah tidaklah mengurangi harta.", perawi: "HR. Muslim no. 2588" },
+            { id: 4, kategori: "Ilmu", arab: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", terjemahan: "Barangsiapa menempuh suatu jalan untuk menuntut ilmu, maka Allah akan memudahkan baginya jalan menuju surga.", perawi: "HR. Muslim no. 2699" },
+            { id: 5, kategori: "Keluarga", arab: "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي", terjemahan: "Sebaik-baik kalian adalah yang paling baik terhadap keluarganya, dan aku adalah yang paling baik terhadap keluargaku.", perawi: "HR. At-Tirmidzi no. 3895 (Shahih)" },
+            { id: 6, kategori: "Ibadah", arab: "مَنْ عَمِلَ عَمَلًا لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ", terjemahan: "Barangsiapa yang mengamalkan suatu amalan yang tidak ada perintah dari kami (tidak sesuai tuntunan kami), maka amalan tersebut tertolak.", perawi: "HR. Muslim no. 1718" }
+        ];
+
+        const ARTIKEL_DATA = [
+            {
+                id: 1, kategori: "Tauhid & Aqidah",
+                judul: "Memahami Makna Tauhid Uluhiyah dan Urgensinya",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "4 menit baca",
+                ringkasan: "Inti dakwah para Rasul adalah mengesakan Allah dalam seluruh bentuk ibadah, doa, dan tawakal.",
+                isi: `<p>Tauhid Uluhiyah adalah mengesakan Allah Subhanahu wa Ta'ala dalam seluruh bentuk peribadatan seperti doa, nazar, kurban, berharap, takut, dan tawakal.</p><p>Allah Ta'ala berfirman: <em>"Dan Aku tidak menciptakan jin dan manusia melainkan supaya mereka beribadah kepada-Ku."</em> (<strong>QS. Adz-Dzariyat: 56</strong>).</p><p>Rasulullah ﷺ bersabda: <em>"Hak Allah atas para hamba adalah mereka beribadah kepada-Nya dan tidak menyekutukan-Nya dengan sesuatu apa pun."</em> (<strong>HR. Al-Bukhari no. 2856 & Muslim no. 30</strong>).</p>`
+            },
+            {
+                id: 2, kategori: "Sunnah & Manhaj",
+                judul: "Prinsip Ittiba': Mengikuti Al-Qur'an & As-Sunnah Sesuai Pemahaman Salaf",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "5 menit baca",
+                ringkasan: "Mengapa beragama wajib merujuk kepada pemahaman para Sahabat, Tabi'in, dan Tabi'ut Tabi'in.",
+                isi: `<p>Manhaj Salaf adalah cara beragama yang murni sebagaimana dipraktikkan oleh Rasulullah ﷺ dan tiga generasi terbaik umat ini.</p><p>Allah Ta'ala berfirman: <em>"Orang-orang yang terdahulu lagi yang pertama-tama (masuk Islam) dari golongan Muhajirin dan Anshar dan orang-orang yang mengikuti mereka dengan baik, Allah ridha kepada mereka."</em> (<strong>QS. At-Taubah: 100</strong>).</p>`
+            },
+            {
+                id: 3, kategori: "Sunnah & Manhaj",
+                judul: "Bahaya Bid'ah dalam Agama dan Keutamaan Berpegang pada Sunnah",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "4 menit baca",
+                ringkasan: "Agama Islam telah sempurna; tugas kita adalah mengamalkan sunnah yang ada.",
+                isi: `<p>Allah Ta'ala menegaskan: <em>"Pada hari ini telah Kusempurnakan untuk kamu agamamu."</em> (<strong>QS. Al-Ma'idah: 3</strong>).</p><p>Nabi ﷺ bersabda: <em>"Jauhilah perkara-perkara yang baru (dalam agama), karena setiap perkara baru adalah bid'ah dan setiap bid'ah adalah sesat."</em> (<strong>HR. Abu Dawud no. 4607 & At-Tirmidzi no. 2676, Shahih</strong>).</p>`
+            },
+            {
+                id: 4, kategori: "Fiqih & Ibadah",
+                judul: "Dua Syarat Diterimanya Amal: Ikhlas dan Mutaba'ah",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "3 menit baca",
+                ringkasan: "Syarat mutlak agar ibadah bernilai pahala di sisi Allah: niat ikhlas dan sesuai tuntunan Nabi ﷺ.",
+                isi: `<p>Setiap amal ibadah wajib memenuhi dua syarat: <strong>Ikhlas</strong> (<strong>HR. Al-Bukhari no. 1</strong>) dan <strong>Mutaba'ah</strong> sesuai tuntunan Rasulullah ﷺ (<strong>HR. Muslim no. 1718</strong>).</p>`
+            },
+            {
+                id: 5, kategori: "Akhlak & Tazkiyah",
+                judul: "Keutamaan Menuntut Ilmu Syar'i Sebelum Berkata dan Beramal",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "4 menit baca",
+                ringkasan: "Ilmu adalah cahaya yang menjaga seorang Muslim dari kesalahan dalam beribadah dan berakhlak.",
+                isi: `<p>Rasulullah ﷺ bersabda: <em>"Barangsiapa yang Allah kehendaki kebaikan padanya, maka Allah akan memahamkannya dalam perkara agama."</em> (<strong>HR. Al-Bukhari no. 71 & Muslim no. 1037</strong>).</p>`
+            },
+            {
+                id: 6, kategori: "Akhlak & Tazkiyah",
+                judul: "Adab Menghadapi Perbedaan dan Menjaga Lisan di Era Digital",
+                penulis: "Tim Qiblat Harian Muslim", waktu: "4 menit baca",
+                ringkasan: "Menggabungkan keteguhan prinsip aqidah dengan kelembutan akhlak dan adab berdiskusi.",
+                isi: `<p>Allah Ta'ala memerintahkan: <em>"Serulah (manusia) kepada jalan Tuhanmu dengan hikmah dan pelajaran yang baik, dan bantahlah mereka dengan cara yang baik."</em> (<strong>QS. An-Nahl: 125</strong>).</p><p>Juga sabda Nabi ﷺ: <em>"Berkata yang baik atau diam."</em> (<strong>HR. Al-Bukhari no. 6018 & Muslim no. 47</strong>).</p>`
+            }
+        ];
+
+        // ============================================================
+        // STATE APLIKASI & PARSER FIREBASE CONFIG
+        // ============================================================
+        let currentCity = localStorage.getItem('qhm_city') || 'Jakarta';
+        let currentTimings = CITIES[currentCity].fallback;
+        let countdownInterval = null;
+        let allSurahs = [];
+        let activeHadisCat = 'Semua';
+        let activeArtikelCat = 'Semua';
+        let activeUserConsultTab = 'mine';
+        let isAdminMode = false;
+
+        let firebaseEnabled = false;
+        let fbDb = null;
+        let fbAuth = null;
+        let fbUnSubConsult = null;
+        let fbUnSubArticles = null;
+        let fbArticlesCache = [];
+        let fbConsultCache = [];
+
+        function getDeviceToken() {
+            let token = localStorage.getItem('qhm_device_token');
+            if (!token) {
+                token = 'dev_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+                localStorage.setItem('qhm_device_token', token);
+            }
+            return token;
+        }
+
+        // Parser fleksibel untuk format JSON maupun JS snippet `const firebaseConfig = { ... };`
+        function parseFirebaseConfigString(raw) {
+            const cleaned = raw.trim();
+            const match = cleaned.match(/\{[\s\S]*\}/);
+            if (!match) throw new Error('Tidak ditemukan kurung kurawal { ... }');
+            let objStr = match[0];
+            // Coba JSON.parse langsung
+            try { return JSON.parse(objStr); } catch {}
+            // Konversi object literal JS menjadi JSON valid
+            const jsonLike = objStr
+                .replace(/\/\/.*$/gm, '')
+                .replace(/\/\*[\s\S]*?\*\//g, '')
+                .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+                .replace(/'/g, '"')
+                .replace(/,\s*([}\]])/g, '$1');
+            return JSON.parse(jsonLike);
+        }
+
+        function getFirebaseConfig() {
+            try {
+                const cfg = JSON.parse(localStorage.getItem('qhm_firebase_config') || 'null');
+                return (cfg && cfg.apiKey && cfg.projectId && cfg.appId) ? cfg : null;
+            } catch { return null; }
+        }
+
+        function updateStatusBadges() {
+            const globalPill = document.getElementById('global-status-pill');
+            const consultBadge = document.getElementById('consult-status-badge');
+            const fbBadge = document.getElementById('firebase-status-badge');
+            if (firebaseEnabled) {
+                if (globalPill) globalPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Firebase Online`;
+                if (globalPill) globalPill.className = 'text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5';
+                if (consultBadge) { consultBadge.textContent = 'Status: Terhubung Firebase Online'; consultBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'; }
+                if (fbBadge) { fbBadge.textContent = 'Status: Terhubung Firebase Online'; fbBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'; }
+            } else {
+                if (globalPill) globalPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Mode Lokal`;
+                if (globalPill) globalPill.className = 'text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1.5';
+                if (consultBadge) { consultBadge.textContent = 'Status: Mode Lokal'; consultBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200'; }
+                if (fbBadge) { fbBadge.textContent = 'Status: Mode Lokal'; fbBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700'; }
+            }
+        }
+
+        async function initFirebaseIfConfigured() {
+            const cfg = getFirebaseConfig();
+            if (!cfg) {
+                firebaseEnabled = false;
+                updateStatusBadges();
+                return;
+            }
+            try {
+                const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+
+                const app = appMod.initializeApp(cfg, 'qhm_' + Date.now());
+                fbDb = fsMod.getFirestore(app);
+                fbAuth = authMod.getAuth(app);
+                firebaseEnabled = true;
+                window.__qhmFirebase = { fsMod, authMod };
+                updateStatusBadges();
+
+                // Settings listener
+                fsMod.onSnapshot(fsMod.doc(fbDb, 'settings', 'app_config'), (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        const cur = getAdminConfig();
+                        saveAdminConfigObj({ teamName: d.teamName || cur.teamName, waNumber: d.whatsappNumber || cur.waNumber, pin: cur.pin });
+                        updateTeamNameDisplay();
+                    }
+                });
+
+                // Articles listener
+                const qArt = fsMod.query(fsMod.collection(fbDb, 'articles'), fsMod.orderBy('createdAt', 'desc'));
+                fbUnSubArticles = fsMod.onSnapshot(qArt, (snap) => {
+                    fbArticlesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderArtikel();
+                    renderAdminArticles();
+                });
+
+                // Consultations listener
+                const qCon = fsMod.query(fsMod.collection(fbDb, 'consultations'), fsMod.orderBy('createdAt', 'desc'));
+                fbUnSubConsult = fsMod.onSnapshot(qCon, (snap) => {
+                    fbConsultCache = snap.docs.map(d => {
+                        const data = d.data();
+                        return {
+                            id: d.id,
+                            nama: data.senderName || 'Anonim',
+                            kategori: data.category || 'Umum',
+                            isi: data.question || '',
+                            waktuKirim: data.createdAtLabel || 'Baru saja',
+                            status: data.status === 'answered' ? 'Sudah Dijawab' : 'Menunggu Jawaban',
+                            jawaban: data.answer || '',
+                            penjawab: data.answeredBy || '',
+                            waktuJawab: data.answeredAtLabel || '',
+                            isPublic: Boolean(data.isPublic),
+                            deviceToken: data.deviceToken || ''
+                        };
+                    });
+                    renderConsultation();
+                });
+
+                showToast('Berhasil terhubung ke Firebase!');
+            } catch (err) {
+                firebaseEnabled = false;
+                updateStatusBadges();
+                showToast('Gagal menghubungkan Firebase. Periksa kembali config Anda.');
+            }
+        }
+
+        function saveFirebaseConfigFromUI() {
+            const raw = document.getElementById('fb-config-raw').value;
+            if (!raw.trim()) { showToast('Tempel kode firebaseConfig terlebih dahulu.'); return; }
+            try {
+                const parsed = parseFirebaseConfigString(raw);
+                if (!parsed.apiKey || !parsed.projectId || !parsed.appId) {
+                    showToast('Config tidak lengkap (wajib ada apiKey, projectId, appId).');
+                    return;
+                }
+                localStorage.setItem('qhm_firebase_config', JSON.stringify(parsed));
+                initFirebaseIfConfigured();
+            } catch (err) {
+                showToast('Format firebaseConfig tidak dikenali. Pastikan menyalin dari { sampai }.');
+            }
+        }
+
+        function clearFirebaseConfig() {
+            localStorage.removeItem('qhm_firebase_config');
+            if (fbUnSubConsult) fbUnSubConsult();
+            if (fbUnSubArticles) fbUnSubArticles();
+            firebaseEnabled = false;
+            fbDb = null;
+            fbAuth = null;
+            document.getElementById('fb-config-raw').value = '';
+            updateStatusBadges();
+            renderArtikel();
+            renderAdminArticles();
+            renderConsultation();
+            showToast('Berhasil reset ke Mode Lokal (localStorage).');
+        }
+
+        function getAdminConfig() {
+            const defaults = { teamName: 'Tim Qiblat Harian Muslim', waNumber: '6281234567890', pin: '1234' };
+            try { return { ...defaults, ...(JSON.parse(localStorage.getItem('qhm_admin_config')) || {}) }; }
+            catch { return defaults; }
+        }
+        function saveAdminConfigObj(cfg) { localStorage.setItem('qhm_admin_config', JSON.stringify(cfg)); }
+        function getQuestions() { try { return JSON.parse(localStorage.getItem('qhm_questions') || '[]'); } catch { return []; } }
+        function saveQuestions(list) { localStorage.setItem('qhm_questions', JSON.stringify(list)); }
+
+        // ============================================================
+        // INISIALISASI
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            getDeviceToken();
+            document.getElementById('city-select').value = currentCity;
+            switchTab('beranda');
+            renderDates();
+            loadPrayerTimes(currentCity);
+            updateLastReadBanner();
+            loadSurahList();
+            renderHadis();
+            renderArtikel();
+            renderAdminArticles();
+            updateTeamNameDisplay();
+            const savedFb = getFirebaseConfig();
+            if (savedFb) document.getElementById('fb-config-raw').value = JSON.stringify(savedFb, null, 2);
+            updateStatusBadges();
+            renderConsultation();
+            initFirebaseIfConfigured();
+        });
+
+        // ============================================================
+        // NAVIGASI & UTILITAS
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`)?.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+                btn.className = btn.dataset.tab === tabId
+                    ? 'nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-800 text-white shadow-sm'
+                    : 'nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800';
+            });
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                btn.className = btn.dataset.tab === tabId
+                    ? 'nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold transition-all text-emerald-800 bg-emerald-50'
+                    : 'nav-btn-mobile flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-medium transition-all text-slate-400';
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function copyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); showToast('Berhasil disalin!'); }
+            catch { showToast('Gagal menyalin teks.'); }
+            document.body.removeChild(temp);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ============================================================
+        // TAB 1: BERANDA & JADWAL SHOLAT
+        // ============================================================
+        function renderDates() {
+            const now = new Date();
+            document.getElementById('date-masehi').innerHTML = `<i class="fa-regular fa-calendar mr-1.5 text-amber-300"></i>${now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
+            try {
+                const hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+                document.getElementById('date-hijri').innerHTML = `<i class="fa-solid fa-moon mr-1.5 text-amber-300"></i>${hijri}`;
+            } catch {
+                document.getElementById('date-hijri').innerHTML = `<i class="fa-solid fa-moon mr-1.5 text-amber-300"></i>Kalender Hijriah`;
+            }
+        }
+
+        function changeCity(city) {
+            currentCity = city;
+            localStorage.setItem('qhm_city', city);
+            loadPrayerTimes(city);
+        }
+
+        async function loadPrayerTimes(city) {
+            const info = CITIES[city] || CITIES.Jakarta;
+            document.getElementById('qibla-needle').setAttribute('transform', `rotate(${info.qibla} 100 100)`);
+            document.getElementById('qibla-degree-badge').textContent = `${info.qibla}° Barat Laut`;
+            const badge = document.getElementById('prayer-source-badge');
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=11`);
+                if (!res.ok) throw new Error('err');
+                const t = (await res.json()).data.timings;
+                currentTimings = { Fajr: t.Fajr.slice(0,5), Dhuhr: t.Dhuhr.slice(0,5), Asr: t.Asr.slice(0,5), Maghrib: t.Maghrib.slice(0,5), Isha: t.Isha.slice(0,5) };
+                badge.innerHTML = `<i class="fa-solid fa-wifi mr-1 text-emerald-300"></i> Jadwal Live`;
+            } catch {
+                currentTimings = info.fallback;
+                badge.innerHTML = `<i class="fa-solid fa-database mr-1 text-amber-300"></i> Mode Offline`;
+            }
+            const prayers = [{key:'Fajr',label:'Subuh',icon:'fa-cloud-sun'},{key:'Dhuhr',label:'Dzuhur',icon:'fa-sun'},{key:'Asr',label:'Ashar',icon:'fa-sun'},{key:'Maghrib',label:'Maghrib',icon:'fa-cloud-moon'},{key:'Isha',label:'Isya',icon:'fa-moon'}];
+            document.getElementById('prayer-times-grid').innerHTML = prayers.map(p => `
+                <div id="prayer-card-${p.key}" class="bg-white/10 backdrop-blur-sm rounded-xl p-2.5 text-center border border-white/15">
+                    <i class="fa-solid ${p.icon} text-amber-300 text-xs mb-1 block"></i>
+                    <p class="text-[11px] text-emerald-100 font-medium">${p.label}</p>
+                    <p class="text-sm md:text-base font-bold text-white mt-0.5">${currentTimings[p.key]}</p>
+                </div>
+            `).join('');
+            startCountdown();
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            const list = [{key:'Fajr',name:'Subuh'},{key:'Dhuhr',name:'Dzuhur'},{key:'Asr',name:'Ashar'},{key:'Maghrib',name:'Maghrib'},{key:'Isha',name:'Isya'}];
+            function tick() {
+                const now = new Date();
+                let next = null, target = null;
+                for (const p of list) {
+                    const [h, m] = currentTimings[p.key].split(':').map(Number);
+                    const d = new Date(now); d.setHours(h, m, 0, 0);
+                    if (d > now) { next = p; target = d; break; }
+                }
+                if (!next) {
+                    next = list[0];
+                    const [h, m] = currentTimings.Fajr.split(':').map(Number);
+                    target = new Date(now); target.setDate(target.getDate() + 1); target.setHours(h, m, 0, 0);
+                }
+                const diff = Math.max(0, Math.floor((target - now) / 1000));
+                document.getElementById('next-prayer-name').textContent = next.name;
+                document.getElementById('next-prayer-countdown').textContent = `${String(Math.floor(diff/3600)).padStart(2,'0')}:${String(Math.floor((diff%3600)/60)).padStart(2,'0')}:${String(diff%60).padStart(2,'0')}`;
+                list.forEach(p => {
+                    const card = document.getElementById(`prayer-card-${p.key}`);
+                    if (card) card.className = p.key === next.key
+                        ? 'bg-amber-400/25 backdrop-blur-sm rounded-xl p-2.5 text-center border border-amber-300 shadow-sm'
+                        : 'bg-white/10 backdrop-blur-sm rounded-xl p-2.5 text-center border border-white/15';
+                });
+            }
+            tick();
+            countdownInterval = setInterval(tick, 1000);
+        }
+
+        // ============================================================
+        // TAB 2: AL-QUR'AN DIGITAL
+        // ============================================================
+        async function loadSurahList() {
+            document.getElementById('surah-loading').classList.remove('hidden');
+            try {
+                const res = await fetch('https://equran.id/api/v2/surat');
+                if (!res.ok) throw new Error('err');
+                allSurahs = (await res.json()).data;
+            } catch {
+                allSurahs = FALLBACK_SURAH_LIST;
+            }
+            document.getElementById('surah-loading').classList.add('hidden');
+            renderSurahGrid(allSurahs);
+        }
+
+        function renderSurahGrid(list) {
+            const grid = document.getElementById('surah-grid');
+            grid.innerHTML = list.length ? list.map(s => `
+                <div onclick="openSurah(${s.nomor})" class="bg-white rounded-xl p-4 border border-emerald-100 hover:border-emerald-400 hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center border border-emerald-200/60 shrink-0">${s.nomor}</div>
+                        <div>
+                            <h4 class="font-bold text-emerald-950 text-sm">${s.namaLatin}</h4>
+                            <p class="text-[11px] text-slate-500">${s.arti} • ${s.jumlahAyat} Ayat</p>
+                        </div>
+                    </div>
+                    <p class="arabic-quran text-xl text-emerald-800 shrink-0" dir="rtl" lang="ar">${s.nama}</p>
+                </div>
+            `).join('') : `<p class="col-span-full text-center text-sm text-slate-400 py-8">Surat tidak ditemukan.</p>`;
+        }
+
+        function filterSurahList(q) {
+            q = q.toLowerCase();
+            renderSurahGrid(allSurahs.filter(s => s.namaLatin.toLowerCase().includes(q) || s.arti.toLowerCase().includes(q)));
+        }
+
+        async function openSurah(nomor) {
+            document.getElementById('quran-list-view').classList.add('hidden');
+            document.getElementById('quran-detail-view').classList.remove('hidden');
+            document.getElementById('ayat-container').innerHTML = '';
+            document.getElementById('ayat-loading').classList.remove('hidden');
+            document.getElementById('surah-audio-container').classList.add('hidden');
+
+            const meta = allSurahs.find(s => s.nomor === nomor) || FALLBACK_SURAH_LIST[0];
+            document.getElementById('detail-surah-title').textContent = meta.namaLatin;
+            document.getElementById('detail-surah-meta').textContent = `${meta.arti} • ${meta.jumlahAyat} Ayat • ${meta.tempatTurun}`;
+            document.getElementById('detail-surah-arabic').textContent = meta.nama;
+
+            localStorage.setItem('qhm_last_read', JSON.stringify({ nomor: meta.nomor, namaLatin: meta.namaLatin }));
+            updateLastReadBanner();
+
+            let ayatList = [];
+            try {
+                const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
+                if (!res.ok) throw new Error('err');
+                const data = (await res.json()).data;
+                ayatList = data.ayat;
+                const audioUrl = data.audioFull?.['05'] || data.audioFull?.['01'];
+                if (audioUrl) {
+                    document.getElementById('surah-audio-player').src = audioUrl;
+                    document.getElementById('surah-audio-container').classList.remove('hidden');
+                }
+            } catch {
+                ayatList = FALLBACK_SURAH_DETAIL[nomor] || FALLBACK_SURAH_DETAIL[1];
+            }
+
+            document.getElementById('ayat-loading').classList.add('hidden');
+            document.getElementById('ayat-container').innerHTML = ayatList.map(a => `
+                <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-full bg-emerald-800 text-amber-300 text-xs font-bold flex items-center justify-center">${a.nomorAyat}</span>
+                        <button onclick="copyText('${meta.namaLatin} ayat ${a.nomorAyat}: ${a.teksIndonesia.replace(/'/g, '')}')" class="text-xs text-slate-400 hover:text-emerald-700"><i class="fa-regular fa-copy"></i> Salin</button>
+                    </div>
+                    <p class="arabic-quran text-2xl md:text-3xl text-emerald-950 text-right" dir="rtl" lang="ar">${a.teksArab}</p>
+                    <p class="text-xs md:text-sm text-emerald-700 font-medium">${a.teksLatin}</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">${a.teksIndonesia}</p>
+                </div>
+            `).join('');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeSurahDetail() {
+            document.getElementById('surah-audio-player')?.pause();
+            document.getElementById('quran-detail-view').classList.add('hidden');
+            document.getElementById('quran-list-view').classList.remove('hidden');
+        }
+
+        function updateLastReadBanner() {
+            const saved = localStorage.getItem('qhm_last_read');
+            if (saved) {
+                document.getElementById('last-read-text').textContent = `Surat ${JSON.parse(saved).namaLatin}`;
+                document.getElementById('last-read-banner').classList.remove('hidden');
+            }
+        }
+        function openLastRead() {
+            const saved = localStorage.getItem('qhm_last_read');
+            if (!saved) return;
+            switchTab('quran');
+            openSurah(JSON.parse(saved).nomor);
+        }
+
+        // ============================================================
+        // TAB 3: HADIS SHAHIH
+        // ============================================================
+        function setHadisCategory(cat) {
+            activeHadisCat = cat;
+            document.querySelectorAll('.hadis-cat-btn').forEach(btn => {
+                btn.className = btn.textContent.trim() === cat
+                    ? 'hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm'
+                    : 'hadis-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50';
+            });
+            renderHadis();
+        }
+        function renderHadis() {
+            const q = (document.getElementById('hadis-search')?.value || '').toLowerCase();
+            const list = HADIS_DATA.filter(h => (activeHadisCat === 'Semua' || h.kategori === activeHadisCat) && (h.terjemahan.toLowerCase().includes(q) || h.perawi.toLowerCase().includes(q)));
+            document.getElementById('hadis-list').innerHTML = list.length ? list.map(h => `
+                <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full">${h.kategori}</span>
+                        <button onclick="copyText('${h.terjemahan.replace(/'/g, '')} (${h.perawi})')" class="text-xs font-medium text-emerald-700 hover:text-emerald-900"><i class="fa-regular fa-copy mr-1"></i>Salin</button>
+                    </div>
+                    <p class="arabic-hadis text-2xl md:text-[28px] text-emerald-950 text-right" dir="rtl" lang="ar">${h.arab}</p>
+                    <p class="text-sm text-slate-700 italic leading-relaxed">"${h.terjemahan}"</p>
+                    <p class="text-xs font-semibold text-amber-600"><i class="fa-solid fa-bookmark mr-1"></i>${h.perawi}</p>
+                </div>
+            `).join('') : `<p class="text-center text-sm text-slate-400 py-8">Hadis tidak ditemukan.</p>`;
+        }
+
+        // ============================================================
+        // TAB 4: ARTIKEL DAKWAH (MANHAJ SALAF)
+        // ============================================================
+        function setArtikelCategory(cat) {
+            activeArtikelCat = cat;
+            document.querySelectorAll('.art-cat-btn').forEach(btn => {
+                btn.className = btn.textContent.trim() === cat
+                    ? 'art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm'
+                    : 'art-cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-50';
+            });
+            renderArtikel();
+        }
+        function getAllArticles() {
+            const localExtra = JSON.parse(localStorage.getItem('qhm_custom_articles') || '[]');
+            return firebaseEnabled && fbArticlesCache.length > 0 ? [...fbArticlesCache, ...ARTIKEL_DATA] : [...localExtra, ...ARTIKEL_DATA];
+        }
+        async function addSalafArticle(e) {
+            e.preventDefault();
+            const judul = document.getElementById('art-judul').value.trim();
+            const kategori = document.getElementById('art-kategori').value;
+            const ringkasan = document.getElementById('art-ringkasan').value.trim();
+            const dalilArab = document.getElementById('art-dalil-arab').value.trim();
+            const dalilSumber = document.getElementById('art-dalil-sumber').value.trim();
+            const isiRaw = document.getElementById('art-isi').value.trim();
+            const dalilHtml = dalilArab ? `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 my-3"><p class="arabic-hadis text-xl text-emerald-950 text-right" dir="rtl" lang="ar">${escapeHtml(dalilArab)}</p><p class="text-xs font-semibold text-emerald-800 mt-1">${escapeHtml(dalilSumber || 'Rujukan Salaf')}</p></div>` : '';
+            const newArt = { id: 'art_' + Date.now(), kategori, judul, penulis: getAdminConfig().teamName, waktu: 'Baru saja', ringkasan, isi: `${dalilHtml}<p>${escapeHtml(isiRaw).replace(/\n/g, '</p><p>')}</p>`, createdAt: Date.now() };
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.addDoc(fsMod.collection(fbDb, 'articles'), { ...newArt, createdAt: fsMod.serverTimestamp() });
+            } else {
+                const arr = JSON.parse(localStorage.getItem('qhm_custom_articles') || '[]');
+                arr.unshift(newArt);
+                localStorage.setItem('qhm_custom_articles', JSON.stringify(arr));
+                renderArtikel();
+                renderAdminArticles();
+            }
+            e.target.reset();
+            showToast('Artikel berhasil dipublikasikan!');
+        }
+        async function deleteCustomArticle(id) {
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.deleteDoc(fsMod.doc(fbDb, 'articles', String(id)));
+            } else {
+                const arr = JSON.parse(localStorage.getItem('qhm_custom_articles') || '[]').filter(a => String(a.id) !== String(id));
+                localStorage.setItem('qhm_custom_articles', JSON.stringify(arr));
+                renderArtikel();
+                renderAdminArticles();
+            }
+            showToast('Artikel dihapus.');
+        }
+        function renderAdminArticles() {
+            const box = document.getElementById('admin-articles-list');
+            if (!box) return;
+            const list = firebaseEnabled ? fbArticlesCache : JSON.parse(localStorage.getItem('qhm_custom_articles') || '[]');
+            box.innerHTML = list.length ? list.map(a => `
+                <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-xs">
+                    <span class="font-semibold text-emerald-950 truncate pr-2">${escapeHtml(a.judul)} <span class="text-slate-400 font-normal">(${escapeHtml(a.kategori)})</span></span>
+                    <button onclick="deleteCustomArticle('${escapeHtml(a.id)}')" class="text-red-600 hover:text-red-800"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('') : `<p class="text-xs text-slate-400">Belum ada artikel tambahan. 6 artikel bawaan Manhaj Salaf tetap tampil.</p>`;
+        }
+        function renderArtikel() {
+            const q = (document.getElementById('artikel-search')?.value || '').toLowerCase();
+            const list = getAllArticles().filter(a => (activeArtikelCat === 'Semua' || a.kategori === activeArtikelCat) && ((a.judul||'').toLowerCase().includes(q) || (a.ringkasan||'').toLowerCase().includes(q)));
+            document.getElementById('artikel-grid').innerHTML = list.length ? list.map(a => `
+                <article onclick="openArticleModal('${escapeHtml(a.id)}')" class="bg-white rounded-2xl p-5 border border-emerald-100 hover:border-emerald-400 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full">${escapeHtml(a.kategori)}</span>
+                            <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(a.waktu || 'Kajian')}</span>
+                        </div>
+                        <h3 class="font-bold text-emerald-950 text-base leading-snug mb-2">${escapeHtml(a.judul)}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.ringkasan)}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 font-medium">${escapeHtml(a.penulis || 'Tim Qiblat Harian Muslim')}</span>
+                        <span class="text-emerald-700 font-semibold">Baca <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                </article>
+            `).join('') : `<p class="col-span-full text-center text-sm text-slate-400 py-8">Artikel tidak ditemukan.</p>`;
+        }
+        function openArticleModal(id) {
+            const art = getAllArticles().find(a => String(a.id) === String(id));
+            if (!art) return;
+            document.getElementById('modal-art-cat').textContent = art.kategori;
+            document.getElementById('modal-art-title').textContent = art.judul;
+            document.getElementById('modal-art-meta').textContent = `${art.penulis || 'Tim Qiblat Harian Muslim'} • ${art.waktu || 'Kajian'}`;
+            document.getElementById('modal-art-body').innerHTML = art.isi;
+            document.getElementById('modal-copy-btn').onclick = () => copyText(`${art.judul}\n\n${art.ringkasan}`);
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+        function closeArticleModal() { document.getElementById('article-modal').classList.add('hidden'); }
+
+        // ============================================================
+        // TAB 5: KONSULTASI INTERAKTIF & PANEL ADMIN
+        // ============================================================
+        function updateTeamNameDisplay() { document.getElementById('display-team-name').textContent = getAdminConfig().teamName; }
+        function switchConsultUserSubtab(tab) {
+            activeUserConsultTab = tab;
+            document.getElementById('subtab-mine').className = tab === 'mine' ? 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-800 text-white' : 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-emerald-50';
+            document.getElementById('subtab-public').className = tab === 'public' ? 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-800 text-white' : 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-emerald-50';
+            renderConsultation();
+        }
+        function switchAdminSubtab(tab) {
+            ['inbox','articles','settings'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`admin-tab-${t}`).className = t === tab
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-emerald-800 text-white'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-600 hover:bg-emerald-50';
+            });
+        }
+
+        async function submitQuestionToApp(e) {
+            e.preventDefault();
+            const nama = document.getElementById('q-name').value.trim() || 'Anonim';
+            const kategori = document.getElementById('q-category').value;
+            const isi = document.getElementById('q-text').value.trim();
+            if (!isi) return;
+            const deviceToken = getDeviceToken();
+            const waktuLabel = new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.addDoc(fsMod.collection(fbDb, 'consultations'), {
+                    senderName: nama, category: kategori, question: isi, answer: '', status: 'pending',
+                    isPublic: false, deviceToken, answeredBy: '', createdAtLabel: waktuLabel, createdAt: fsMod.serverTimestamp()
+                });
+            } else {
+                const list = getQuestions();
+                list.unshift({ id: Date.now(), nama, kategori, isi, waktuKirim: waktuLabel, status: 'Menunggu Jawaban', jawaban: '', penjawab: '', waktuJawab: '', isPublic: false, deviceToken });
+                saveQuestions(list);
+                renderConsultation();
+            }
+            document.getElementById('consult-form').reset();
+            showToast('Pertanyaan berhasil dikirim!');
+        }
+
+        function sendToWhatsApp() {
+            const nama = document.getElementById('q-name').value.trim() || 'Anonim';
+            const kategori = document.getElementById('q-category').value;
+            const isi = document.getElementById('q-text').value.trim();
+            if (!isi) { showToast('Tuliskan pertanyaan Anda terlebih dahulu.'); document.getElementById('q-text').focus(); return; }
+            const cfg = getAdminConfig();
+            const pesan = `Assalamu'alaikum ${cfg.teamName},\nSaya ingin berkonsultasi dari aplikasi Qiblat Harian Muslim:\n\n• Nama: ${nama}\n• Kategori: ${kategori}\n• Pertanyaan:\n${isi}`;
+            window.open(`https://wa.me/${cfg.waNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+
+        function openAdminAuth() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('admin-email-input').value = '';
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('firebase-login-fields').classList.toggle('hidden', !firebaseEnabled);
+            document.getElementById('local-pin-fields').classList.toggle('hidden', firebaseEnabled);
+            document.getElementById('auth-modal-desc').innerHTML = firebaseEnabled
+                ? 'Firebase Online aktif: login dengan <strong>Email & Password Admin</strong> Firebase Anda.'
+                : 'Mode Lokal aktif: masukkan PIN default <strong>1234</strong>.';
+            document.getElementById('admin-pin-modal').classList.remove('hidden');
+        }
+        function closeAdminAuth() { document.getElementById('admin-pin-modal').classList.add('hidden'); }
+        function activateAdminView() {
+            const cfg = getAdminConfig();
+            isAdminMode = true;
+            closeAdminAuth();
+            document.getElementById('consult-user-view').classList.add('hidden');
+            document.getElementById('consult-admin-view').classList.remove('hidden');
+            document.getElementById('btn-toggle-admin').classList.add('hidden');
+            document.getElementById('btn-exit-admin').classList.remove('hidden');
+            document.getElementById('admin-team-name').value = cfg.teamName;
+            document.getElementById('admin-wa-number').value = cfg.waNumber;
+            document.getElementById('admin-pin-input').value = cfg.pin;
+            switchAdminSubtab('inbox');
+            renderAdminArticles();
+            renderConsultation();
+        }
+        async function verifyAdminLogin(e) {
+            e.preventDefault();
+            if (firebaseEnabled && fbAuth && window.__qhmFirebase) {
+                try {
+                    await window.__qhmFirebase.authMod.signInWithEmailAndPassword(fbAuth, document.getElementById('admin-email-input').value.trim(), document.getElementById('admin-password-input').value);
+                    activateAdminView();
+                } catch { showToast('Login Firebase gagal. Periksa email & password.'); }
+                return;
+            }
+            if (document.getElementById('pin-input').value.trim() === getAdminConfig().pin) activateAdminView();
+            else showToast('PIN salah! Default: 1234.');
+        }
+        async function exitAdminMode() {
+            if (firebaseEnabled && fbAuth && window.__qhmFirebase) { try { await window.__qhmFirebase.authMod.signOut(fbAuth); } catch {} }
+            isAdminMode = false;
+            document.getElementById('consult-admin-view').classList.add('hidden');
+            document.getElementById('consult-user-view').classList.remove('hidden');
+            document.getElementById('btn-toggle-admin').classList.remove('hidden');
+            document.getElementById('btn-exit-admin').classList.add('hidden');
+            renderConsultation();
+        }
+        async function saveAdminSettings(e) {
+            e.preventDefault();
+            const teamName = document.getElementById('admin-team-name').value.trim();
+            const waNumber = document.getElementById('admin-wa-number').value.trim().replace(/[^0-9]/g, '');
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            saveAdminConfigObj({ teamName, waNumber, pin });
+            updateTeamNameDisplay();
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.setDoc(fsMod.doc(fbDb, 'settings', 'app_config'), { teamName, whatsappNumber: waNumber }, { merge: true });
+            }
+            showToast('Pengaturan Tim & WhatsApp disimpan!');
+        }
+        async function saveAdminReply(id) {
+            const replyText = document.getElementById(`reply-text-${id}`).value.trim();
+            const isPublic = document.getElementById(`reply-public-${id}`)?.checked || false;
+            const cfg = getAdminConfig();
+            const waktuJawab = new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.updateDoc(fsMod.doc(fbDb, 'consultations', String(id)), {
+                    answer: replyText, status: replyText ? 'answered' : 'pending', isPublic,
+                    answeredBy: cfg.teamName, answeredAtLabel: waktuJawab, answeredAt: fsMod.serverTimestamp()
+                });
+            } else {
+                const list = getQuestions();
+                const idx = list.findIndex(q => String(q.id) === String(id));
+                if (idx !== -1) {
+                    list[idx].jawaban = replyText;
+                    list[idx].status = replyText ? 'Sudah Dijawab' : 'Menunggu Jawaban';
+                    list[idx].isPublic = isPublic;
+                    list[idx].penjawab = cfg.teamName;
+                    list[idx].waktuJawab = waktuJawab;
+                    saveQuestions(list);
+                    renderConsultation();
+                }
+            }
+            showToast('Jawaban berhasil disimpan!');
+        }
+        async function deleteQuestion(id) {
+            if (firebaseEnabled && fbDb && window.__qhmFirebase) {
+                const { fsMod } = window.__qhmFirebase;
+                await fsMod.deleteDoc(fsMod.doc(fbDb, 'consultations', String(id)));
+            } else {
+                saveQuestions(getQuestions().filter(q => String(q.id) !== String(id)));
+                renderConsultation();
+            }
+            showToast('Pertanyaan dihapus.');
+        }
+
+        function renderConsultation() {
+            const rawList = firebaseEnabled ? fbConsultCache : getQuestions();
+            const myToken = getDeviceToken();
+            const userList = activeUserConsultTab === 'mine'
+                ? rawList.filter(q => q.deviceToken === myToken)
+                : rawList.filter(q => q.isPublic);
+
+            const uBox = document.getElementById('user-questions-list');
+            uBox.innerHTML = userList.length ? userList.map(q => {
+                const ok = q.status === 'Sudah Dijawab';
+                return `
+                <div class="bg-white rounded-2xl p-5 border ${ok ? 'border-emerald-200' : 'border-amber-200'} shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full">${escapeHtml(q.kategori)}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(q.status)}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(q.isi)}</p>
+                    <p class="text-[11px] text-slate-400">Penanya: ${escapeHtml(q.nama)} • ${escapeHtml(q.waktuKirim)}</p>
+                    ${ok && q.jawaban ? `
+                        <div class="bg-emerald-50/70 rounded-xl p-3.5 border-l-4 border-emerald-700 space-y-1">
+                            <p class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-check-double mr-1"></i>Jawaban (${escapeHtml(q.penjawab)})</p>
+                            <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(q.jawaban)}</p>
+                        </div>
+                    ` : ''}
+                </div>`;
+            }).join('') : `
+                <div class="bg-white rounded-2xl p-8 text-center border border-emerald-100 text-slate-400">
+                    <i class="fa-regular fa-comments text-3xl mb-2 text-emerald-200"></i>
+                    <p class="text-sm font-medium text-slate-600">${activeUserConsultTab === 'mine' ? 'Belum ada riwayat pertanyaan Anda.' : 'Belum ada tanya jawab yang dipublikasikan.'}</p>
+                </div>`;
+
+            document.getElementById('admin-q-count').textContent = `${rawList.length} Pertanyaan`;
+            document.getElementById('admin-questions-list').innerHTML = rawList.length ? rawList.map(q => `
+                <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold bg-emerald-800 text-amber-300 px-2.5 py-0.5 rounded-full">${escapeHtml(q.kategori)} • ${escapeHtml(q.nama)}</span>
+                        <button onclick="deleteQuestion('${escapeHtml(q.id)}')" class="text-xs text-red-500 hover:text-red-700"><i class="fa-solid fa-trash mr-1"></i>Hapus</button>
+                    </div>
+                    <p class="text-sm text-slate-700">${escapeHtml(q.isi)}</p>
+                    <textarea id="reply-text-${q.id}" rows="3" placeholder="Tulis jawaban resmi tim..." class="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl">${escapeHtml(q.jawaban)}</textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="reply-public-${q.id}" ${q.isPublic ? 'checked' : ''} class="rounded border-emerald-300 text-emerald-800">
+                            Publikasikan ke Jamaah
+                        </label>
+                        <button onclick="saveAdminReply('${escapeHtml(q.id)}')" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">Simpan Jawaban</button>
+                    </div>
+                </div>
+            `).join('') : `<div class="bg-white rounded-2xl p-8 text-center border border-emerald-100 text-slate-400">Kotak masuk kosong.</div>`;
+        }
+    </script>
+</body>
+</html>
